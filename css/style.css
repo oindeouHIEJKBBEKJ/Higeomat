@@ -1,0 +1,260 @@
+:root {
+  --bg: #32CD32;
+  --card: #32CD32;
+  --accent: #6ee7b7;
+  --muted: #9aa4b2;
+  --max-width: 1000px;
+  --radius: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Inter", sans-serif;
+  background: linear-gradient(180deg, #071021 0%, #071428 60%);
+  color: #e6eef6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1rem;
+}
+
+.page {
+  width: 100%;
+  max-width: var(--max-width);
+  position: relative;
+}
+
+#bg-shapes {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    radial-gradient(600px 200px at 10% 10%, rgba(110, 231, 183, 0.04), transparent 10%),
+    radial-gradient(400px 150px at 90% 80%, rgba(99, 102, 241, 0.03), transparent 10%);
+  mix-blend-mode: screen;
+}
+
+/* HEADER */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 2.25rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.logo img {
+  height: 80px;
+  border-radius: 10px;
+  background-color: #fff;
+  padding: 5px;
+  max-width: 100%;
+}
+
+.institution {
+  flex: 1;
+  text-align: center;
+  min-width: 200px;
+}
+
+.division {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+}
+
+.career {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(0.8rem, 2.5vw, 1rem);
+}
+
+.term {
+  text-align: right;
+  min-width: 130px;
+}
+
+.term-label {
+  margin: 0;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: clamp(0.7rem, 2vw, 0.9rem);
+}
+
+.term-year {
+  margin: 0;
+  font-weight: 700;
+  font-size: clamp(0.9rem, 3vw, 1.2rem);
+}
+
+/* PORTADA CARD */
+.cover-card {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01));
+  border-radius: var(--radius);
+  padding: clamp(1.5rem, 5vw, 2.25rem);
+  box-shadow: 0 12px 40px rgba(3, 6, 15, 0.7);
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.project-title {
+  font-size: clamp(1.5rem, 6vw, 2.1rem);
+  font-weight: 800;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.course {
+  color: var(--muted);
+  margin: 0.5rem 0 1.5rem;
+  font-size: clamp(0.9rem, 3vw, 1.1rem);
+}
+
+.team {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.02);
+  padding: 1rem;
+  border-radius: 12px;
+  max-width: 550px;
+  margin: 0 auto;
+}
+
+.team h3 {
+  margin-top: 0;
+  font-size: clamp(1rem, 3vw, 1.2rem);
+}
+
+.team ul {
+  list-style: disc;
+  margin-left: 1.5rem;
+  padding-left: 0;
+}
+
+.team li {
+  margin-bottom: 0.5rem;
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+}
+
+.group {
+  text-align: right;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+}
+
+.cover-footer {
+  margin-top: 1rem;
+  color: var(--muted);
+  font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+}
+
+/* BOTÓN PRINCIPAL */
+.button-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.main-button {
+  background-color: var(--accent);
+  color: #0b1220;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 20px rgba(110, 231, 183, 0.3);
+  font-size: clamp(0.9rem, 2.5vw, 1rem);
+  text-align: center;
+  display: inline-block;
+}
+
+.main-button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 25px rgba(110, 231, 183, 0.5);
+}
+
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    text-align: center;
+    gap: 0.5rem;
+  }
+  
+  .term {
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+  
+  .institution {
+    order: 3;
+    width: 100%;
+    margin-top: 0.5rem;
+  }
+  
+  .logo {
+    order: 1;
+  }
+  
+  .term {
+    order: 2;
+  }
+  
+  .team {
+    padding: 0.75rem;
+  }
+  
+  .team ul {
+    margin-left: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 0.5rem;
+  }
+  
+  .header {
+    margin-bottom: 1.5rem;
+  }
+  
+  .logo img {
+    height: 60px;
+  }
+  
+  .cover-card {
+    padding: 1.25rem;
+  }
+  
+  .team {
+    padding: 0.75rem;
+  }
+  
+  .team ul {
+    margin-left: 0.75rem;
+  }
+  
+  .button-container {
+    margin-top: 1.5rem;
+  }
+  
+  .main-button {
+    padding: 0.6rem 1.2rem;
+    width: 100%;
+    max-width: 280px;
+  }
+}
